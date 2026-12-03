@@ -1,0 +1,66 @@
+<a href="https://heitorfmelo.github.io"><img src="./assets/banner.svg" alt="Nexora Studio" width="100%"></a>
+
+# ✂️ Nexora Studio · Barbearias e Estúdios de Tatuagem
+
+![Status](https://img.shields.io/badge/Dispon%C3%ADvel-22ff88?style=for-the-badge&labelColor=0a0720)
+![Python](https://img.shields.io/badge/Python-Flask-3776AB?logo=python&logoColor=white&style=for-the-badge&labelColor=0a0720)
+![MySQL](https://img.shields.io/badge/MySQL-4479A1?logo=mysql&logoColor=white&style=for-the-badge&labelColor=0a0720)
+![PWA](https://img.shields.io/badge/PWA-Instal%C3%A1vel-8b5cf6?logo=pwa&logoColor=white&style=for-the-badge&labelColor=0a0720)
+
+> **Repositório vitrine.** O código-fonte é mantido em ambiente privado. Aqui estão o produto, os módulos e as decisões de arquitetura.
+
+---
+
+## 🎯 O problema
+
+Barbearias e estúdios de tatuagem ainda organizam horários pelo caderno e no vai e volta do WhatsApp. O resultado: cliente esperando resposta, dois clientes no mesmo horário, falta sem aviso e nenhum controle de quanto entrou no mês.
+
+O **Nexora Studio** junta **agenda, clientes, equipe, estoque e financeiro** num só lugar, com um **site de agendamento próprio** onde o cliente escolhe o horário livre **sem criar conta**. É vendido como **assinatura mensal**, hospedado e mantido pela Nexora Team.
+
+---
+
+## ⚙️ Módulos
+
+| Módulo | O que faz |
+|---|---|
+| 🌐 **Site de agendamento** | Endereço próprio com fotos, serviços, preços, equipe, horários livres, QR Code para imprimir e botão de WhatsApp |
+| 📅 **Reserva sem conta** | O cliente informa nome e telefone e recebe um link para ver, remarcar ou cancelar dentro do prazo do negócio |
+| 🗓️ **Agenda da equipe** | Dia, semana, mês e lista; bloqueios, folgas e férias; confirmar, concluir, marcar falta ou cancelar com um clique |
+| 👥 **Clientes** | Ficha com histórico e anotações, aviso de cadastro repetido, unir cadastros e WhatsApp com mensagem pronta |
+| ✂️ **Serviços e disponibilidade** | Preço, duração, intervalo entre atendimentos, quem faz cada serviço e horários semanais por profissional |
+| 📦 **Estoque** | Produtos, fornecedores, entradas, consumo, inventário e aviso de estoque baixo |
+| 💰 **Financeiro e relatórios** | Receitas e despesas por categoria e forma de pagamento, serviços mais vendidos e faturamento por período |
+| ⭐ **Área do cliente** | Conta opcional com os agendamentos de todos os lugares, favoritos e avaliação depois do atendimento |
+| 🔐 **Assinaturas** | Painel da Nexora com planos, pagamentos, validade, suspensão e link de primeiro acesso |
+
+---
+
+## 🧠 Decisões de engenharia
+
+* **Nunca dois clientes no mesmo horário:** a disponibilidade é validada no servidor, não só na tela.
+* **Isolamento total de dados** entre os negócios assinantes.
+* **Fuso horário por negócio**, moeda em real e interface em português.
+* **Instala no celular como aplicativo** (PWA), sem passar pela loja.
+* **Mais de 1.300 testes automatizados** cobrindo agenda, assinaturas, site público e permissões.
+
+---
+
+## 🛠️ Stack
+
+`Python` • `Flask` • `SQLAlchemy` • `Alembic` • `MySQL` • `Bootstrap` • `JavaScript` • `FullCalendar` • `Chart.js` • `PWA` • `Docker` • `Pytest`
+
+---
+
+<div align="center">
+
+### 💬 Tem barbearia ou estúdio de tatuagem?
+
+Te mostro o Nexora Studio funcionando com os seus serviços e a sua equipe.
+
+<a href="https://wa.me/5579998500905?text=Ol%C3%A1%20Heitor%21%20Vi%20o%20Nexora%20Studio%20no%20GitHub%20e%20quero%20saber%20mais."><img src="https://raw.githubusercontent.com/heitorfmelo/heitorfmelo/main/assets/btn/whatsapp.svg" alt="Falar no WhatsApp" height="56"></a>
+<a href="https://heitorfmelo.github.io"><img src="https://raw.githubusercontent.com/heitorfmelo/heitorfmelo/main/assets/btn/portfolio.svg" alt="Portfólio 3D" height="56"></a>
+<a href="https://github.com/heitorfmelo"><img src="https://raw.githubusercontent.com/heitorfmelo/heitorfmelo/main/assets/btn/github.svg" alt="Todos os produtos" height="56"></a>
+
+<sub>© Nexora Team · Heitor Freitas Melo · Todos os direitos reservados. Repositório vitrine: o código-fonte não é público.</sub>
+
+</div>
