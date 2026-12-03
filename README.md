@@ -45,6 +45,14 @@ O **Nexora Studio** junta **agenda, clientes, equipe, estoque e financeiro** num
 
 ---
 
+## 🔐 Segurança
+
+* Senhas com **Argon2**, limite de tentativas (**Flask-Limiter**) e proteção CSRF.
+* Fotos tratadas no servidor (**Pillow**) e **QR Code** do site do negócio para imprimir.
+* Empacotado com **Docker**.
+
+---
+
 ## 🛠️ Stack
 
 `Python` • `Flask` • `SQLAlchemy` • `Alembic` • `MySQL` • `Bootstrap` • `JavaScript` • `FullCalendar` • `Chart.js` • `PWA` • `Docker` • `Pytest`
