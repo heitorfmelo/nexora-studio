@@ -11,6 +11,16 @@
 
 ---
 
+## 📸 Telas
+
+<table>
+<tr><td width="50%" valign="top"><img src="docs/telas/studio_site.jpg" alt="Site de agendamento do negócio com serviços, preços, equipe e fotos" width="100%"><br><sub>Site de agendamento do negócio com serviços, preços, equipe e fotos</sub></td><td width="50%" valign="top"><img src="docs/telas/studio_painel.jpg" alt="Painel do dia: atendimentos, confirmações pendentes e saldo do mês" width="100%"><br><sub>Painel do dia: atendimentos, confirmações pendentes e saldo do mês</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/telas/studio_agenda.jpg" alt="Agenda da equipe por dia, semana ou mês, uma cor por profissional" width="100%"><br><sub>Agenda da equipe por dia, semana ou mês, uma cor por profissional</sub></td><td width="50%" valign="top"><img src="docs/telas/studio_admin.jpg" alt="Painel do dono da plataforma: assinantes, receita e vencimentos" width="100%"><br><sub>Painel do dono da plataforma: assinantes, receita e vencimentos</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/telas/studio_site_m.jpg" alt="Site do negócio no celular" width="100%"><br><sub>Site do negócio no celular</sub></td><td width="50%" valign="top"><img src="docs/telas/studio_mobile.jpg" alt="Agendamento pelo celular, em poucos passos" width="100%"><br><sub>Agendamento pelo celular, em poucos passos</sub></td></tr>
+</table>
+
+---
+
 ## 🎯 O problema
 
 Barbearias e estúdios de tatuagem ainda organizam horários pelo caderno e no vai e volta do WhatsApp. O resultado: cliente esperando resposta, dois clientes no mesmo horário, falta sem aviso e nenhum controle de quanto entrou no mês.
@@ -41,7 +51,7 @@ O **Nexora Studio** junta **agenda, clientes, equipe, estoque e financeiro** num
 * **Isolamento total de dados** entre os negócios assinantes.
 * **Fuso horário por negócio**, moeda em real e interface em português.
 * **Instala no celular como aplicativo** (PWA), sem passar pela loja.
-* **Mais de 1.300 testes automatizados** cobrindo agenda, assinaturas, site público e permissões.
+* **1.401 testes automatizados** cobrindo agenda, assinaturas, site público e permissões.
 
 ---
 
@@ -56,6 +66,12 @@ O **Nexora Studio** junta **agenda, clientes, equipe, estoque e financeiro** num
 ## 🛠️ Stack
 
 `Python` • `Flask` • `SQLAlchemy` • `Alembic` • `MySQL` • `Bootstrap` • `JavaScript` • `FullCalendar` • `Chart.js` • `PWA` • `Docker` • `Pytest`
+
+---
+
+## ✅ Qualidade
+
+**1.401 testes automatizados**, revisados em dezembro de 2026. Cobrem a agenda sem dupla reserva, o site público, a reserva sem conta, as assinaturas e o acesso de cada perfil (cliente, profissional, dono do negócio e administrador da plataforma).
 
 ---
 
