@@ -51,7 +51,7 @@ O **Nexora Studio** junta **agenda, clientes, equipe, estoque e financeiro** num
 * **Isolamento total de dados** entre os negócios assinantes.
 * **Fuso horário por negócio**, moeda em real e interface em português.
 * **Instala no celular como aplicativo** (PWA), sem passar pela loja.
-* **1.401 testes automatizados** cobrindo agenda, assinaturas, site público e permissões.
+* **1.403 testes automatizados** cobrindo agenda, assinaturas, site público e permissões.
 
 ---
 
@@ -71,7 +71,14 @@ O **Nexora Studio** junta **agenda, clientes, equipe, estoque e financeiro** num
 
 ## ✅ Qualidade
 
-**1.401 testes automatizados**, revisados em dezembro de 2026. Cobrem a agenda sem dupla reserva, o site público, a reserva sem conta, as assinaturas e o acesso de cada perfil (cliente, profissional, dono do negócio e administrador da plataforma).
+**1.403 testes automatizados**, revisados em dezembro de 2026. Cobrem a agenda sem dupla reserva, o site público, a reserva sem conta, as assinaturas e o acesso de cada perfil (cliente, profissional, dono do negócio e administrador da plataforma).
+
+### 🆕 Novidades (dezembro de 2026)
+
+- Teste de carga com 60 mil agendamentos, 8 mil clientes e 400 estabelecimentos, com 100 e depois 1.000 acessos simultâneos sem nenhum erro.
+- Mais rápido: agenda da semana de 218 para 89 ms, painel de 270 para 148 ms, e a página pública e os horários livres abaixo de 0,2 s.
+- Convite da equipe e e-mail de acesso saem em segundo plano: a tela não espera o servidor de e-mail.
+- Alerta de tela lenta: se alguma tela demorar, o responsável é avisado antes de o cliente reclamar.
 
 ---
 
