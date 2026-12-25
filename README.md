@@ -3,8 +3,10 @@
 # ✂️ Nexora Studio · Barbearias e Estúdios de Tatuagem
 
 ![Status](https://img.shields.io/badge/Dispon%C3%ADvel-22ff88?style=for-the-badge&labelColor=0a0720)
-![Python](https://img.shields.io/badge/Python-Flask-3776AB?logo=python&logoColor=white&style=for-the-badge&labelColor=0a0720)
-![MySQL](https://img.shields.io/badge/MySQL-4479A1?logo=mysql&logoColor=white&style=for-the-badge&labelColor=0a0720)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white&style=for-the-badge&labelColor=0a0720)
+![Next.js](https://img.shields.io/badge/Next.js_16-000000?logo=nextdotjs&logoColor=white&style=for-the-badge&labelColor=0a0720)
+![NestJS](https://img.shields.io/badge/NestJS-E0234E?logo=nestjs&logoColor=white&style=for-the-badge&labelColor=0a0720)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white&style=for-the-badge&labelColor=0a0720)
 ![PWA](https://img.shields.io/badge/PWA-Instal%C3%A1vel-8b5cf6?logo=pwa&logoColor=white&style=for-the-badge&labelColor=0a0720)
 
 > **Repositório vitrine.** O código-fonte é mantido em ambiente privado. Aqui estão o produto, os módulos e as decisões de arquitetura.
@@ -17,6 +19,7 @@
 <tr><td width="50%" valign="top"><img src="docs/telas/studio_site.jpg" alt="Site de agendamento do negócio com serviços, preços, equipe e fotos" width="100%"><br><sub>Site de agendamento do negócio com serviços, preços, equipe e fotos</sub></td><td width="50%" valign="top"><img src="docs/telas/studio_painel.jpg" alt="Painel do dia: atendimentos, confirmações pendentes e saldo do mês" width="100%"><br><sub>Painel do dia: atendimentos, confirmações pendentes e saldo do mês</sub></td></tr>
 <tr><td width="50%" valign="top"><img src="docs/telas/studio_agenda.jpg" alt="Agenda da equipe por dia, semana ou mês, uma cor por profissional" width="100%"><br><sub>Agenda da equipe por dia, semana ou mês, uma cor por profissional</sub></td><td width="50%" valign="top"><img src="docs/telas/studio_admin.jpg" alt="Painel do dono da plataforma: assinantes, receita e vencimentos" width="100%"><br><sub>Painel do dono da plataforma: assinantes, receita e vencimentos</sub></td></tr>
 <tr><td width="50%" valign="top"><img src="docs/telas/studio_site_m.jpg" alt="Site do negócio no celular" width="100%"><br><sub>Site do negócio no celular</sub></td><td width="50%" valign="top"><img src="docs/telas/studio_mobile.jpg" alt="Agendamento pelo celular, em poucos passos" width="100%"><br><sub>Agendamento pelo celular, em poucos passos</sub></td></tr>
+<tr><td colspan="2" valign="top"><img src="docs/telas/studio_diagnostico.jpg" alt="Diagnóstico da plataforma: erros com código e a saúde do servidor" width="100%"><br><sub>Diagnóstico da plataforma: erros com código e a saúde do servidor</sub></td></tr>
 </table>
 
 ---
@@ -42,6 +45,7 @@ O **Nexora Studio** junta **agenda, clientes, equipe, estoque e financeiro** num
 | 💰 **Financeiro e relatórios** | Receitas e despesas por categoria e forma de pagamento, serviços mais vendidos e faturamento por período |
 | ⭐ **Área do cliente** | Conta opcional com os agendamentos de todos os lugares, favoritos e avaliação depois do atendimento |
 | 🔐 **Assinaturas** | Painel da Nexora com planos, pagamentos, validade, suspensão e link de primeiro acesso |
+| 🩺 **Diagnóstico** | Cada erro ganha um código e o administrador vê o que falhou, em qual tela e quantas vezes; testa o servidor na hora e copia tudo para o suporte |
 
 ---
 
@@ -51,34 +55,38 @@ O **Nexora Studio** junta **agenda, clientes, equipe, estoque e financeiro** num
 * **Isolamento total de dados** entre os negócios assinantes.
 * **Fuso horário por negócio**, moeda em real e interface em português.
 * **Instala no celular como aplicativo** (PWA), sem passar pela loja.
-* **1.403 testes automatizados** cobrindo agenda, assinaturas, site público e permissões.
+* **2.216 testes automatizados** cobrindo agenda, assinaturas, site público e permissões.
 
 ---
 
 ## 🔐 Segurança
 
-* Senhas com **Argon2**, limite de tentativas (**Flask-Limiter**) e proteção CSRF.
-* Fotos tratadas no servidor (**Pillow**) e **QR Code** do site do negócio para imprimir.
+* Senhas com **Argon2**, limite de tentativas e proteção CSRF.
+* Fotos tratadas no servidor, sem dados de localização, e **QR Code** do site do negócio para imprimir.
 * Empacotado com **Docker**.
 
 ---
 
 ## 🛠️ Stack
 
-`Python` • `Flask` • `SQLAlchemy` • `Alembic` • `MySQL` • `Bootstrap` • `JavaScript` • `FullCalendar` • `Chart.js` • `PWA` • `Docker` • `Pytest`
+`TypeScript` • `Node.js` • `NestJS` • `Prisma` • `PostgreSQL` • `Next.js 16` • `React 19` • `Tailwind CSS` • `shadcn/ui` • `FullCalendar` • `Chart.js` • `PWA` • `Docker Compose` • `Vitest` • `Playwright` • `axe-core` • `GitHub Actions`
 
 ---
 
 ## ✅ Qualidade
 
-**1.403 testes automatizados**, revisados em dezembro de 2026. Cobrem a agenda sem dupla reserva, o site público, a reserva sem conta, as assinaturas e o acesso de cada perfil (cliente, profissional, dono do negócio e administrador da plataforma).
+**2.216 testes automatizados** (2.176 no servidor e 40 no navegador, no computador e no celular), rodados em 25/12/2026. Cada tela é aberta com cada perfil (cliente, profissional, dono do negócio e administrador da plataforma) para conferir quem entra e quem é barrado, inclusive nos envios.
+
+Antes de cada versão eu ataco o próprio sistema: nas **129 tentativas** feitas contra os cinco sistemas web da Nexora, todas foram barradas. Nenhuma biblioteca com falha conhecida (`npm audit`) e nenhuma violação de acessibilidade (`axe-core`).
 
 ### 🆕 Novidades (dezembro de 2026)
 
-- Teste de carga com 60 mil agendamentos, 8 mil clientes e 400 estabelecimentos, com 100 e depois 1.000 acessos simultâneos sem nenhum erro.
-- Mais rápido: agenda da semana de 218 para 89 ms, painel de 270 para 148 ms, e a página pública e os horários livres abaixo de 0,2 s.
+- **Reescrito em TypeScript**, com Next.js 16, React 19, NestJS, Prisma e PostgreSQL. O visual e todas as funções foram mantidos e conferidos tela a tela.
+- **Tela de Diagnóstico**, só para o administrador: cada erro com um código, testes do servidor na hora, telas lentas e a última cópia de segurança. Não guarda nome, IP nem o que a pessoa digitou, e some em 90 dias.
+- Teste de estresse com 92 mil agendamentos e 9.600 clientes, com 600 pessoas usando ao mesmo tempo, sem nenhum erro.
+- Lista de clientes de 507 para 13 ms com o banco cheio.
+- Cópia de segurança diária com restauração testada, e tudo sobe com `docker compose up`.
 - Convite da equipe e e-mail de acesso saem em segundo plano: a tela não espera o servidor de e-mail.
-- Alerta de tela lenta: se alguma tela demorar, o responsável é avisado antes de o cliente reclamar.
 
 ---
 
