@@ -19,6 +19,7 @@
 <tr><td width="50%" valign="top"><img src="docs/telas/studio_site.jpg" alt="Site de agendamento do negócio com serviços, preços, equipe e fotos" width="100%"><br><sub>Site de agendamento do negócio com serviços, preços, equipe e fotos</sub></td><td width="50%" valign="top"><img src="docs/telas/studio_painel.jpg" alt="Painel do dia: atendimentos, confirmações pendentes e saldo do mês" width="100%"><br><sub>Painel do dia: atendimentos, confirmações pendentes e saldo do mês</sub></td></tr>
 <tr><td width="50%" valign="top"><img src="docs/telas/studio_agenda.jpg" alt="Agenda da equipe por dia, semana ou mês, uma cor por profissional" width="100%"><br><sub>Agenda da equipe por dia, semana ou mês, uma cor por profissional</sub></td><td width="50%" valign="top"><img src="docs/telas/studio_admin.jpg" alt="Painel do dono da plataforma: assinantes, receita e vencimentos" width="100%"><br><sub>Painel do dono da plataforma: assinantes, receita e vencimentos</sub></td></tr>
 <tr><td width="50%" valign="top"><img src="docs/telas/studio_site_m.jpg" alt="Site do negócio no celular" width="100%"><br><sub>Site do negócio no celular</sub></td><td width="50%" valign="top"><img src="docs/telas/studio_mobile.jpg" alt="Agendamento pelo celular, em poucos passos" width="100%"><br><sub>Agendamento pelo celular, em poucos passos</sub></td></tr>
+<tr><td colspan="2" valign="top"><img src="docs/telas/studio_celular.jpg" alt="No celular: lista de espera, clientes para chamar de volta e comissões da equipe" width="100%"><br><sub>No celular: lista de espera, clientes para chamar de volta e comissões da equipe</sub></td></tr>
 <tr><td colspan="2" valign="top"><img src="docs/telas/studio_diagnostico.jpg" alt="Diagnóstico da plataforma: erros com código e a saúde do servidor" width="100%"><br><sub>Diagnóstico da plataforma: erros com código e a saúde do servidor</sub></td></tr>
 </table>
 
@@ -45,6 +46,10 @@ O Nexora Studio junta agenda, clientes, equipe, estoque e financeiro num só lug
 | Financeiro e relatórios | Receitas e despesas por categoria e forma de pagamento, serviços mais vendidos e faturamento por período |
 | Área do cliente | Conta opcional com os agendamentos de todos os lugares, favoritos e avaliação depois do atendimento |
 | Assinaturas | Painel da Nexora com planos, pagamentos, validade, suspensão e link de primeiro acesso |
+| Comissões | Porcentagem por profissional e por serviço, sobre o que o cliente pagou; o acerto entra no financeiro |
+| Pacotes | O cliente paga antes por vários atendimentos e o sistema desconta um a cada visita |
+| Lista de espera e horário fixo | Abriu vaga, a mensagem do WhatsApp já está pronta; quem vem sempre fica marcado toda semana ou a cada 2, 3 ou 4 semanas |
+| Lembretes e retorno | Lembrete do dia seguinte e convite para quem parou de vir, no ritmo de cada cliente |
 | Diagnóstico | Cada erro ganha um código e o administrador vê o que falhou, em qual tela e quantas vezes; testa o servidor na hora e copia tudo para o suporte |
 
 ---
@@ -52,10 +57,10 @@ O Nexora Studio junta agenda, clientes, equipe, estoque e financeiro num só lug
 ## Decisões de engenharia
 
 * Nunca dois clientes no mesmo horário: a disponibilidade é validada no servidor, não só na tela.
-* Isolamento total de dados entre os negócios assinantes.
+* Isolamento total de dados entre os negócios assinantes, no código e dentro do banco.
 * Fuso horário por negócio, moeda em real e interface em português.
 * Instala no celular como aplicativo (PWA), sem passar pela loja.
-* 2.216 testes automatizados cobrindo agenda, assinaturas, site público e permissões.
+* 2.677 testes automatizados cobrindo agenda, assinaturas, site público e permissões.
 
 ---
 
@@ -75,12 +80,14 @@ O Nexora Studio junta agenda, clientes, equipe, estoque e financeiro num só lug
 
 ## Qualidade
 
-2.216 testes automatizados (2.176 no servidor e 40 no navegador, no computador e no celular), rodados em 25/12/2026. Cada tela é aberta com cada perfil (cliente, profissional, dono do negócio e administrador da plataforma) para conferir quem entra e quem é barrado, inclusive nos envios.
+2.677 testes automatizados, no servidor e no navegador (computador e celular), rodados em 31/12/2026. Cada tela é aberta com cada perfil (cliente, profissional, dono do negócio e administrador da plataforma) para conferir quem entra e quem é barrado, inclusive nos envios.
 
-Antes de cada versão eu ataco o próprio sistema: nas 129 tentativas feitas contra os cinco sistemas web da Nexora, todas foram barradas. Nenhuma biblioteca com falha conhecida (`npm audit`) e nenhuma violação de acessibilidade (`axe-core`).
+Antes de cada versão eu ataco o próprio sistema: nas 355 tentativas feitas contra os seis sistemas web da Nexora, todas foram barradas. Nenhuma biblioteca com falha conhecida (`npm audit`) e nenhuma violação de acessibilidade (`axe-core`).
 
 ### Novidades (dezembro de 2026)
 
+- Comissões, pacotes, lista de espera, horário fixo e convite para o cliente que parou de vir.
+- Dados de cada negócio separados também dentro do banco (Row Level Security) e entrada em duas etapas para quem quiser ligar.
 - Reescrito em TypeScript, com Next.js 16, React 19, NestJS, Prisma e PostgreSQL. O visual e todas as funções foram mantidos e conferidos tela a tela.
 - Tela de Diagnóstico, só para o administrador: cada erro com um código, testes do servidor na hora, telas lentas e a última cópia de segurança. Não guarda nome, IP nem o que a pessoa digitou, e some em 90 dias.
 - Teste de estresse com 92 mil agendamentos e 9.600 clientes, com 600 pessoas usando ao mesmo tempo, sem nenhum erro.
