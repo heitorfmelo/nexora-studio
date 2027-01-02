@@ -78,6 +78,23 @@ O Nexora Studio junta agenda, clientes, equipe, estoque e financeiro num só lug
 
 ---
 
+## O comercial
+
+<table>
+<tr>
+<td width="34%" valign="top"><a href="https://www.instagram.com/_nexorateam/"><img src="docs/telas/comercial.jpg" alt="Capa do comercial do Nexora Studio" width="100%"></a></td>
+<td valign="middle">
+
+Um comercial em dois cenários, a barbearia e o estúdio de tatuagem, para mostrar os dois públicos do sistema: o cliente que marca sozinho e a equipe que cuida de agenda, comissão, estoque e financeiro.
+
+Fiz o vídeo do roteiro ao som: cenário, luz e câmera em 3D no Blender, e a tela é a do sistema funcionando, com dados fictícios.
+
+[Assistir no Instagram @_nexorateam](https://www.instagram.com/_nexorateam/)
+
+</td>
+</tr>
+</table>
+
 ## Qualidade
 
 2.677 testes automatizados, no servidor e no navegador (computador e celular), rodados em 31/12/2026. Cada tela é aberta com cada perfil (cliente, profissional, dono do negócio e administrador da plataforma) para conferir quem entra e quem é barrado, inclusive nos envios.
